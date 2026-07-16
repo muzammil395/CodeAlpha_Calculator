@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Cosmo-Sci Calculator</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- External CSS Link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dynamic Animated Background Layer -->
+    <div class="bg-animations">
+        <div class="bg-grid"></div>
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="calculator-container">
+        <div class="calculator">
+            
+            <!-- Top brand panel -->
+            <div class="brand-header">
+                <span class="brand-name">Cosmo-Sci FX</span>
+                <div class="solar-cell">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Bezel Glass Display Grid -->
+            <div class="display-bezel">
+                <div class="screen-meta">
+                    <div class="mode-indicator">
+                        <span id="ind-rad" class="active">RAD</span> | 
+                        <span id="ind-deg">DEG</span>
+                    </div>
+                    <div style="font-weight: 600;" id="ind-mode">SCI</div>
+                </div>
+                
+                <div class="formula-display" id="formula"></div>
+                <div class="main-display" id="display">0</div>
+            </div>
+
+            <!-- Complete Grid Layout -->
+            <div class="keyboard">
+                <!-- Row 1 -->
+                <button class="key-func" onclick="toggleAngleMode()">RAD/DEG</button>
+                <button class="key-func" onclick="appendFunc('sin(')">sin</button>
+                <button class="key-func" onclick="appendFunc('cos(')">cos</button>
+                <button class="key-func" onclick="appendFunc('tan(')">tan</button>
+                <button class="key-action" onclick="backspace()">DEL</button>
+
+                <!-- Row 2 -->
+                <button class="key-func" onclick="appendFunc('log(')">log</button>
+                <button class="key-func" onclick="appendFunc('ln(')">ln</button>
+                <button class="key-func" onclick="appendFunc('sqrt(')">√</button>
+                <button class="key-func" onclick="appendOp('^')">xʸ</button>
+                <button class="key-action" onclick="clearAll()">AC</button>
+
+                <!-- Row 3 -->
+                <button class="key-func" onclick="appendValue('(')">(</button>
+                <button class="key-func" onclick="appendValue(')')">)</button>
+                <button class="key-func" onclick="appendValue('π')">π</button>
+                <button class="key-func" onclick="appendValue('e')">e</button>
+                <button class="key-op" onclick="appendOp('÷')">÷</button>
+
+                <!-- Row 4 -->
+                <button class="key-num" onclick="appendValue('7')">7</button>
+                <button class="key-num" onclick="appendValue('8')">8</button>
+                <button class="key-num" onclick="appendValue('9')">9</button>
+                <button class="key-func" onclick="appendFunc('fact(')">x!</button>
+                <button class="key-op" onclick="appendOp('×')">×</button>
+
+                <!-- Row 5 -->
+                <button class="key-num" onclick="appendValue('4')">4</button>
+                <button class="key-num" onclick="appendValue('5')">5</button>
+                <button class="key-num" onclick="appendValue('6')">6</button>
+                <button class="key-func" onclick="appendValue('%')">%</button>
+                <button class="key-op" onclick="appendOp('-')">-</button>
+
+                <!-- Row 6 -->
+                <button class="key-num" onclick="appendValue('1')">1</button>
+                <button class="key-num" onclick="appendValue('2')">2</button>
+                <button class="key-num" onclick="appendValue('3')">3</button>
+                <button class="key-op" onclick="appendOp('+')">+</button>
+                
+                <!-- Equal Key spanning 2 columns vertically -->
+                <button class="key-equals" onclick="evaluateMath()">=</button>
+
+                <!-- Row 7 -->
+                <button class="key-num col-2" onclick="appendValue('0')">0</button>
+                <button class="key-num" onclick="appendValue('.')">.</button>
+                <button class="key-num" onclick="appendOp('E')">EXP</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- External JS Link -->
+    <script src="script.js"></script>
+</body>
+</html>

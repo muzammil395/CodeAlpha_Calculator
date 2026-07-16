@@ -1,0 +1,313 @@
+:root {
+    --bg-color: #050508;
+    --calc-body: #0d0e11;
+    --calc-border: #1f2026;
+    --screen-bg: #060709;
+    --key-num: #16171b;
+    --key-num-hover: #22232a;
+    --key-func: #1a1e26;
+    --key-func-hover: #252b37;
+    --key-op: #261c17;
+    --key-op-hover: #36261f;
+    --accent-color: #ff6a00;
+    --accent-glow: rgba(255, 106, 0, 0.35);
+    --danger-color: #e63946;
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Animated Glowing Cosmic Background */
+.bg-animations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #0f0e1a 0%, #040407 100%);
+}
+
+.bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.12;
+    animation: moveBlob 25s infinite alternate ease-in-out;
+    pointer-events: none;
+}
+
+.blob-1 {
+    width: 600px;
+    height: 600px;
+    background: #ff6a00;
+    top: -10%;
+    left: -10%;
+    animation-duration: 20s;
+}
+
+.blob-2 {
+    width: 500px;
+    height: 500px;
+    background: #4f46e5;
+    bottom: -15%;
+    right: -5%;
+    animation-duration: 28s;
+}
+
+@keyframes moveBlob {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    50% { transform: translate(80px, 60px) scale(1.1) rotate(180deg); }
+    100% { transform: translate(-40px, -50px) scale(0.9) rotate(360deg); }
+}
+
+.bg-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Calculator App Shell */
+.calculator-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 390px;
+    padding: 12px;
+}
+
+.calculator {
+    background: rgba(13, 14, 17, 0.88);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: 
+        0 30px 70px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Top bar with Solar Cell Design */
+.brand-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.brand-name {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #737580;
+    text-transform: uppercase;
+}
+
+.solar-cell {
+    width: 60px;
+    height: 16px;
+    background: linear-gradient(90deg, #3d2211, #5c381c, #3d2211);
+    border: 1px solid #1c0e05;
+    border-radius: 3px;
+    display: flex;
+    gap: 4px;
+    padding: 1.5px 3px;
+}
+
+.solar-cell span {
+    flex: 1;
+    border-right: 1px solid rgba(0,0,0,0.3);
+    background: rgba(0, 0, 0, 0.15);
+}
+
+/* LCD Glass Bezel Display */
+.display-bezel {
+    background-color: var(--screen-bg);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-top: 2px solid rgba(0, 0, 0, 0.9);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.9);
+    position: relative;
+    overflow: hidden;
+}
+
+.screen-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #444c5a;
+    margin-bottom: 4px;
+}
+
+.mode-indicator span.active {
+    color: var(--accent-color);
+    text-shadow: 0 0 5px var(--accent-glow);
+}
+
+.formula-display {
+    font-family: var(--font-mono);
+    color: #565d6c;
+    font-size: 13px;
+    text-align: right;
+    height: 20px;
+    line-height: 20px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.main-display {
+    font-family: var(--font-mono);
+    color: #e2e8f0;
+    font-size: 32px;
+    font-weight: 500;
+    text-align: right;
+    height: 44px;
+    line-height: 44px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    margin-top: 4px;
+}
+
+.main-display::-webkit-scrollbar {
+    display: none;
+}
+
+/* Tactile Keyboard Interface */
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+button {
+    border: none;
+    outline: none;
+    font-family: var(--font-main);
+    font-size: 14px;
+    font-weight: 600;
+    height: 46px;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        0 3px 6px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 1px 2px rgba(0,0,0,0.5),
+        inset 0 1px 3px rgba(0,0,0,0.8);
+}
+
+/* Button Colors */
+.key-num {
+    background-color: var(--key-num);
+    color: #d1d5db;
+}
+
+.key-num:hover {
+    background-color: var(--key-num-hover);
+    color: #ffffff;
+}
+
+.key-func {
+    background-color: var(--key-func);
+    color: #8fa5cf;
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.key-func:hover {
+    background-color: var(--key-func-hover);
+}
+
+.key-op {
+    background-color: var(--key-op);
+    color: #ffa14a;
+    font-size: 15px;
+}
+
+.key-op:hover {
+    background-color: var(--key-op-hover);
+}
+
+.key-action {
+    background-color: #241414;
+    color: var(--danger-color);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.key-action:hover {
+    background-color: #331919;
+}
+
+/* Multi-span Equal Key */
+.key-equals {
+    grid-row: span 2;
+    height: auto;
+    background: linear-gradient(135deg, var(--accent-color), #d95a00);
+    color: #08070a;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.key-equals:hover {
+    background: linear-gradient(135deg, #ff8224, #bd4e00);
+}
+
+.col-2 {
+    grid-column: span 2;
+}
+
+/* Ripple Effect Elements */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    transform: scale(0);
+    animation: rip 0.4s ease-out;
+    pointer-events: none;
+}
+
+@keyframes rip {
+    to { transform: scale(4); opacity: 0; }
+}
